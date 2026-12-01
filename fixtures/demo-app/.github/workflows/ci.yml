@@ -1,0 +1,15 @@
+name: demo-ci
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ship it
+        run: echo "deploying demo-api"
+        env:
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}

@@ -1,0 +1,32 @@
+{
+  "name": "envledger",
+  "version": "0.1.0",
+  "description": "The environment-variable contract for your entire repository — drift matrix, severity-scored findings, CI gate, and zod schema codegen.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "envledger": "bin/envledger.mjs"
+  },
+  "scripts": {
+    "cli": "tsx src/cli/index.ts",
+    "dev": "tsx watch src/server/index.ts",
+    "demo": "tsx src/cli/index.ts demo",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "express": "^4.21.2",
+    "js-yaml": "^4.1.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

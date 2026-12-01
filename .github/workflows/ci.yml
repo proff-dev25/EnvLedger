@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Typecheck
+        run: bunx tsc --noEmit
+
+      - name: Smoke scan (CLI against the demo fixture)
+        run: bun run cli -- scan fixtures/demo-app --json > /dev/null && echo "smoke scan ok"
+
+      - name: Smoke audit gate (baseline round-trip)
+        run: |
+          bun run cli -- baseline fixtures/demo-app --out /tmp/envledger-baseline.json
+          bun run cli -- audit fixtures/demo-app --baseline /tmp/envledger-baseline.json

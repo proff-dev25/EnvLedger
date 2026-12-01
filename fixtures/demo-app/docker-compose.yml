@@ -1,0 +1,8 @@
+services:
+  api:
+    build: .
+    environment:
+      DATABASE_URL:
+      DB_PASSWORD: supersecret123
+      REDIS_URL:
+      MAIL_FROM: noreply@demo.io
